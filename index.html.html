@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>제과제빵과 포트폴리오 | Baking with AI</title>
+  <style>
+    /* 기본 리셋 및 변수 설정 */
+    :root {
+      --primary-color: #B85042;     /* 주색: 테라코타/구운 벽돌 레드 */
+      --secondary-color: #E7E8D1;   /* 보조색: 따뜻한 오트밀/크림 베이지 */
+      --bg-color: #FAF9F5;          /* 전체 배경색: 눈이 편안한 아이보리 */
+      --text-main: #2C2420;         /* 기본 글자색: 짙은 에스프레소 브라운 */
+      --text-muted: #635852;        /* 보조 글자색 */
+      --white: #FFFFFF;
+      --radius: 14px;
+      --shadow: 0 4px 16px rgba(44, 36, 32, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      line-height: 1.65;
+      word-break: keep-all;
+    }
+
+    /* 공통 레이아웃 */
+    .container {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    section {
+      padding: 72px 0;
+    }
+
+    .section-title {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--primary-color);
+      margin-bottom: 12px;
+      text-align: center;
+    }
+
+    .section-subtitle {
+      font-size: 1rem;
+      color: var(--text-muted);
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    /* 1. 네비게이션 및 헤더 (Header) */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: rgba(250, 249, 245, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(184, 80, 66, 0.12);
+    }
+
+    .nav-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 60px;
+    }
+
+    .logo {
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: var(--primary-color);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-main);
+      font-size: 0.95rem;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary-color);
+    }
+
+    header.hero {
+      background-color: var(--secondary-color);
+      padding: 96px 20px;
+      text-align: center;
+      border-bottom-left-radius: 32px;
+      border-bottom-right-radius: 32px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background-color: var(--primary-color);
+      color: var(--white);
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: 2.3rem;
+      font-weight: 800;
+      line-height: 1.3;
+      margin-bottom: 16px;
+      color: var(--text-main);
+    }
+
+    .hero h1 span {
+      color: var(--primary-color);
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      max-width: 600px;
+      margin: 0 auto 28px;
+    }
+
+    .hero-btn {
+      display: inline-block;
+      background-color: var(--primary-color);
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 700;
+      padding: 14px 28px;
+      border-radius: var(--radius);
+      transition: transform 0.2s, opacity 0.2s;
+    }
+
+    .hero-btn:hover {
+      transform: translateY(-2px);
+      opacity: 0.92;
+    }
+
+    /* 2. 소개 (About) */
+    .about-card {
+      background-color: var(--white);
+      border: 1px solid rgba(184, 80, 66, 0.15);
+      border-radius: var(--radius);
+      padding: 36px;
+      box-shadow: var(--shadow);
+      text-align: center;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .about-card p {
+      font-size: 1.08rem;
+      margin-bottom: 14px;
+    }
+
+    .about-card p:last-child {
+      margin-bottom: 0;
+      color: var(--text-muted);
+      font-size: 0.98rem;
+    }
+
+    /* 3. 프로젝트 갤러리 (Projects) */
+    .projects-section {
+      background-color: var(--secondary-color);
+      border-radius: 32px;
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .project-card {
+      background-color: var(--white);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .project-img-wrap {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background-color: #EFECE6;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .project-img-wrap img,
+    .project-img-wrap video {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .project-body {
+      padding: 22px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .project-tag {
+      display: inline-block;
+      align-self: flex-start;
+      background-color: var(--secondary-color);
+      color: var(--primary-color);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+
+    .project-title {
+      font-size: 1.18rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--text-main);
+    }
+
+    .project-desc {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    /* 4. 스킬 (Skills) */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .skill-box {
+      background-color: var(--white);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+      border-top: 4px solid var(--primary-color);
+    }
+
+    .skill-box h3 {
+      font-size: 1.2rem;
+      margin-bottom: 16px;
+      color: var(--primary-color);
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .skill-tag {
+      background-color: var(--secondary-color);
+      color: var(--text-main);
+      font-size: 0.92rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 8px;
+    }
+
+    /* 5. 연락처 (Contact) & 푸터 */
+    .contact-box {
+      background-color: var(--primary-color);
+      color: var(--white);
+      border-radius: var(--radius);
+      padding: 48px 24px;
+      text-align: center;
+    }
+
+    .contact-box h2 {
+      font-size: 1.75rem;
+      margin-bottom: 12px;
+    }
+
+    .contact-box p {
+      font-size: 1rem;
+      opacity: 0.92;
+      margin-bottom: 24px;
+    }
+
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .contact-btn {
+      background-color: var(--secondary-color);
+      color: var(--text-main);
+      text-decoration: none;
+      font-weight: 700;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      transition: opacity 0.2s;
+    }
+
+    .contact-btn:hover {
+      opacity: 0.9;
+    }
+
+    footer {
+      text-align: center;
+      padding: 28px 20px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* 반응형 디자인 (모바일 및 태블릿) */
+    @media (max-width: 768px) {
+      .hero {
+        padding: 68px 20px;
+      }
+
+      .hero h1 {
+        font-size: 1.75rem;
+      }
+
+      .project-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .skills-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        gap: 14px;
+      }
+
+      .nav-links a {
+        font-size: 0.88rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 상단 네비게이션 -->
+  <nav>
+    <div class="container nav-inner">
+      <a href="#" class="logo">Baking with AI</a>
+      <ul class="nav-links">
+        <li><a href="#about">소개</a></li>
+        <li><a href="#projects">프로젝트</a></li>
+        <li><a href="#skills">스킬</a></li>
+        <li><a href="#contact">연락처</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- 1. 헤더 (Header) -->
+  <header class="hero">
+    <div class="container">
+      <span class="hero-badge">제과제빵과 1학년 포트폴리오</span>
+      <h1>달콤한 상상을 현실로 굽는<br><span>김민우</span>입니다</h1>
+      <p>전통적인 베이킹 기술에 생성형 AI를 더해, 맛과 감성을 동시에 전하는 베이커리 크리에이터를 꿈꿉니다.</p>
+      <a href="#projects" class="hero-btn">AI 프로젝트 보러가기</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- 2. 소개 (About) -->
+    <section id="about">
+      <div class="container">
+        <h2 class="section-title">소개</h2>
+        <p class="section-subtitle">제과제빵과 김민우의 첫 번째 기록입니다</p>
+        <div class="about-card">
+          <p>안녕하세요! 제과제빵과 김민우입니다.</p>
+          <p>이번 학기에는 제가 하고 싶은 것을 직접 해보며 많은 것을 느낄 수 있었습니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 프로젝트 갤러리 (Projects) -->
+    <section id="projects" class="projects-section">
+      <div class="container">
+        <h2 class="section-title">프로젝트 갤러리</h2>
+        <p class="section-subtitle">이번 학기 직접 기획하고 제작한 작업물입니다</p>
+
+        <div class="project-grid">
+          <!-- 프로젝트 1: 가상 브랜드 홍보 (이미지) -->
+          <article class="project-card">
+            <div class="project-img-wrap">
+              <img src="images/work1.png" alt="가상 브랜드 홍보 - 페스츄리 전문점 애플트리" onerror="this.src='https://placehold.co/600x450/E7E8D1/B85042?text=images/work1.png'">
+            </div>
+            <div class="project-body">
+              <span class="project-tag">가상 브랜드 홍보</span>
+              <h3 class="project-title">페스츄리 전문점 「애플트리」</h3>
+              <p class="project-desc">브랜드 컬러 팔레트와 로고, 패턴, 원재료 라벨 표시까지 페스츄리 전문점의 브랜드 아이덴티티를 디자인했습니다.</p>
+            </div>
+          </article>
+
+          <!-- 프로젝트 2: 신메뉴 홍보 (영상 - 재생 버튼 포함) -->
+          <article class="project-card">
+            <div class="project-img-wrap">
+              <video controls playsinline preload="metadata" poster="images/work2.png">
+                <source src="images/work2.mp4" type="video/mp4">
+                브라우저가 동영상을 지원하지 않습니다.
+              </video>
+            </div>
+            <div class="project-body">
+              <span class="project-tag">신메뉴 홍보</span>
+              <h3 class="project-title">신메뉴 홍보 영상</h3>
+              <p class="project-desc">갓 구워낸 애플 구움과자의 따뜻한 온기와 달콤한 비주얼을 담아낸 신메뉴 홍보 영상입니다.</p>
+            </div>
+          </article>
+
+          <!-- 프로젝트 3: 팟캐스트 (재생 막대 포함) -->
+          <article class="project-card">
+            <div class="project-img-wrap">
+              <video controls playsinline preload="metadata" poster="https://placehold.co/600x450/E7E8D1/B85042?text=images/podcast.mp4">
+                <source src="images/podcast.mp4" type="video/mp4">
+                브라우저가 동영상을 지원하지 않습니다.
+              </video>
+            </div>
+            <div class="project-body">
+              <span class="project-tag">베이킹 오디오 노트</span>
+              <h3 class="project-title">빵을 발효시키는 4가지 이유</h3>
+              <p class="project-desc">제빵의 핵심인 발효의 원리와 4가지 이유를 알기 쉽게 정리한 오디오 콘텐츠입니다.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 스킬 (Skills) -->
+    <section id="skills">
+      <div class="container">
+        <h2 class="section-title">스킬</h2>
+        <p class="section-subtitle">전공 역량과 디지털 콘텐츠 제작 도구를 함께 다룹니다</p>
+
+        <div class="skills-grid">
+          <div class="skill-box">
+            <h3>🥐 제과·제빵 전공 역량</h3>
+            <div class="skill-tags">
+              <span class="skill-tag">기초 제빵 공정 이해</span>
+              <span class="skill-tag">구움과자 &amp; 케이크 실습</span>
+              <span class="skill-tag">위생 및 계량 관리</span>
+              <span class="skill-tag">디저트 메뉴 기획</span>
+            </div>
+          </div>
+
+          <div class="skill-box">
+            <h3>🤖 AI &amp; 디지털 활용 능력</h3>
+            <div class="skill-tags">
+              <span class="skill-tag">AI 이미지 생성 (포스터)</span>
+              <span class="skill-tag">AI 숏폼 영상 편집</span>
+              <span class="skill-tag">AI 음성 합성 &amp; 오디오</span>
+              <span class="skill-tag">프롬프트 카피라이팅</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 연락처 (Contact) -->
+    <section id="contact">
+      <div class="container">
+        <div class="contact-box">
+          <h2>함께 달콤한 아이디어를 나눠요!</h2>
+          <p>베이킹 프로젝트나 AI 콘텐츠 협업 제안은 언제든 환영합니다.</p>
+          <div class="contact-links">
+            <a href="mailto:2645012@hj.ac.kr" class="contact-btn">이메일 보내기 (2645012@hj.ac.kr)</a>
+            <a href="#projects" class="contact-btn">작업물 다시보기</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 푸터 -->
+  <footer>
+    <div class="container">
+      <p>이 사이트의 글과 작품은 AI 도구의 도움으로 만들고 직접 다듬었습니다</p>
+      <p style="margin-top: 6px;">&copy; 2026 김민우 · 제과제빵과 포트폴리오. All rights reserved.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
